@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package proto;
+option go_package = "./proto";
+
+service StockService {
+    rpc ReserveStock(ReserveStockRequest) returns (ReserveStockResponse);
+    rpc ReleaseStock(ReleaseStockRequest) returns (ReleaseStockResponse);
+    rpc GetStock(GetStockRequest) returns (GetStockResponse);
+}
+
+message ReserveStockRequest {
+    string order_id = 1;
+    string sku = 2;
+    int32 quantity = 3;
+}
+
+message ReserveStockResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message ReleaseStockRequest {
+    string order_id = 1;
+    string sku = 2;
+    int32 quantity = 3;
+}
+
+message ReleaseStockResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message GetStockRequest {
+    string sku = 1;
+}
+
+message GetStockResponse {
+    string sku = 1;
+    int32 quantity = 2;
+}
