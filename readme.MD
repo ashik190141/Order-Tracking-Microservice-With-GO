@@ -1,3 +1,5 @@
+# Technologies (Microservice)
+ - Go, gRPC, RabbitMq, Elastic Search
 # Initialize a service with Go
  - go mod init {service folder name} stockService
 
